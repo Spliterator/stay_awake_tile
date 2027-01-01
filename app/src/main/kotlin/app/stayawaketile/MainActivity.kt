@@ -4,8 +4,11 @@ import android.Manifest
 import android.app.Activity
 import android.app.StatusBarManager
 import android.content.ComponentName
+import android.content.Intent
 import android.graphics.drawable.Icon
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -22,11 +25,11 @@ class MainActivity : Activity() {
             setPadding(pad, pad, pad, pad)
             addView(text("Tap the Stay awake tile to keep the screen on. Tap it again to stop."))
             addView(text("It also stops when you unplug the phone, turn the screen off, or the battery runs low."))
-            addView(Button(context).apply {
-                text = "Add the tile"
-                isAllCaps = false
-                setOnClickListener { addTile() }
+            addView(text("It keeps the screen on with an empty window of one pixel, so it must be allowed to display over other apps."))
+            addView(button("Display over other apps") {
+                startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
             })
+            addView(button("Add the tile") { addTile() })
             addView(text("Version " + packageManager.getPackageInfo(packageName, 0).versionName))
         })
     }
@@ -35,6 +38,12 @@ class MainActivity : Activity() {
         ComponentName(this, StayAwakeTile::class.java), getString(R.string.tile_name),
         Icon.createWithResource(this, R.drawable.ic_sun), mainExecutor,
     ) {}
+
+    private fun button(words: String, tap: () -> Unit) = Button(this).apply {
+        text = words
+        isAllCaps = false
+        setOnClickListener { tap() }
+    }
 
     private fun text(words: String) = TextView(this).apply {
         text = words

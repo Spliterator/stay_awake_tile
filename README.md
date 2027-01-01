@@ -5,7 +5,8 @@ A quick settings tile that keeps the screen on, for work on phone apps over USB.
 - **Tap on:** the screen stays on, whatever the screen timeout is.
 - **Tap off:** the normal timeout applies again. Unplugging, turning the screen off, or a low battery also ends it.
 
-Open the app, allow notifications (that is how you see it is on), and tap **Add the tile**. It has no internet permission.
+Open the app, allow notifications (that is how you see it is on), turn on **Display over other apps**, then tap **Add the tile**.
+The screen is kept on by an empty window of one pixel. The app has no internet permission.
 
 ## Building
 

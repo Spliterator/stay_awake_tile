@@ -9,11 +9,14 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ServiceInfo
-import android.os.PowerManager
+import android.graphics.PixelFormat
+import android.view.View
+import android.view.WindowManager
 
 /** Holds the screen on for as long as it runs. */
 class StayAwakeService : Service() {
-    private var lock: PowerManager.WakeLock? = null
+    private val windows by lazy { getSystemService(WindowManager::class.java) }
+    private var window: View? = null
 
     private val ender = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -33,11 +36,14 @@ class StayAwakeService : Service() {
             .setContentTitle("The screen is staying on")
             .build()
         startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
-        // Deprecated in favour of a window flag, but that only works while the app's own window is showing.
-        @Suppress("DEPRECATION")
-        lock = getSystemService(PowerManager::class.java)
-            .newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK, "stayawaketile:screen")
-            .apply { acquire() }
+        // An empty window of one pixel. ColorOS kills background apps that hold a screen wake lock.
+        val look = WindowManager.LayoutParams(
+            1, 1, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
+            PixelFormat.TRANSLUCENT,
+        )
+        window = View(this).also { windows.addView(it, look) }
         registerReceiver(ender, IntentFilter().apply { ENDS_ON.forEach(::addAction) }, RECEIVER_NOT_EXPORTED)
         isOn = true
         StayAwakeTile.refresh()
@@ -48,7 +54,7 @@ class StayAwakeService : Service() {
     override fun onDestroy() {
         isOn = false
         unregisterReceiver(ender)
-        lock?.release()
+        window?.let(windows::removeView)
         StayAwakeTile.refresh()
         super.onDestroy()
     }
