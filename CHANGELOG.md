@@ -8,6 +8,12 @@ run the tests, build with `gradlew assembleRelease`, install and try it on the p
 
 ## [Unreleased]
 
+## [0.1.1] - 2027-01-01
+
+### Fixed
+
+- The setup page has margins again.
+
 ## [0.1.0] - 2027-01-01
 
 ### Added

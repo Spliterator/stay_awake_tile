@@ -7,8 +7,8 @@ android {
         applicationId = "app.stayawaketile"
         minSdk = 34
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
     }
     // Sideloaded only, so the building PC's debug key is enough.
     buildTypes { release { signingConfig = signingConfigs.getByName("debug") } }
