@@ -1,6 +1,6 @@
 # stay_awake_tile
 
-Small sibling of `../bedtime_tile` (same build setup; its CLAUDE.md has the adb tips for tiles). See `README.md` for use.
+See `README.md` for use.
 
 - **Why not Android's own "Stay awake" developer option:** a work profile can cap the screen timeout, and
   Android ignores that option while such a cap is set (`dumpsys power`: `mStayOn=false`).

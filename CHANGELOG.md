@@ -8,6 +8,10 @@ run the tests, build with `gradlew assembleRelease`, install and try it on the p
 
 ## [Unreleased]
 
+### Added
+
+- MIT license, and instructions for installing the APK.
+
 ## [0.1.1] - 2027-01-01
 
 ### Fixed
